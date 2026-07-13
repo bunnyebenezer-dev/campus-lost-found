@@ -17,7 +17,7 @@ export default function OnboardingScreen() {
 
       <Pressable
         style={styles.button}
-        onPress={() => router.push("/auth/login")}
+        onPress={() => router.push("/(main)/home")}
       >
         <Text style={styles.buttonText}>
           Get Started
