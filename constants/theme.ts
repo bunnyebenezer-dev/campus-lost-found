@@ -1,6 +1,6 @@
 import { Colors } from "./colors";
 import { Spacing } from "./spacing";
-import { Typography } from "./Typography";
+import { Typography } from "./typography";
 
 export const Theme = {
   colors: Colors,
