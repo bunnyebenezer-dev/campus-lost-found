@@ -51,7 +51,14 @@ const [type, setType] = useState<"Lost" | "Found">("Lost");
 
  <Button
   title="Submit Report"
-  onPress={() => {}}
+  onPress={() => {
+    if (!itemName || !location || !description) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    alert("Report submitted");
+  }}
 />
     </View>
   );
