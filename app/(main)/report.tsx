@@ -30,24 +30,28 @@ const [type, setType] = useState<"Lost" | "Found">("Lost");
     setType(type === "Lost" ? "Found" : "Lost")
   }
 />
+<View style={styles.spacing} />
 
       <Input
   value={itemName}
   onChangeText={setItemName}
   placeholder="Item name"
 />
+<View style={styles.spacing} />
 
 <Input
   value={location}
   onChangeText={setLocation}
   placeholder="Location where item was lost/found"
 />
+<View style={styles.spacing} />
 
 <Input
   value={description}
   onChangeText={setDescription}
   placeholder="Brief description"
  />
+<View style={styles.spacing} />
 
  <Button
   title="Submit Report"
@@ -81,5 +85,8 @@ const styles = StyleSheet.create({
   description: {
     ...Theme.typography.body,
     color: Theme.colors.textSecondary,
+  },
+  spacing: {
+    height: Theme.spacing.md,
   },
 });
