@@ -1,17 +1,25 @@
+import { router } from "expo-router";
 import {
+  ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
 
+import ItemCard from "@/components/items/ItemCard";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import { Theme } from "@/constants/theme";
-import { router } from "expo-router";
+import { useItems } from "@/context/ItemContext";
 
 export default function HomeScreen() {
+  const { items } = useItems();
+
   return (
-    <View style={styles.container}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={styles.content}
+    >
       <Text style={styles.title}>
         CampusFind
       </Text>
@@ -22,38 +30,42 @@ export default function HomeScreen() {
 
       <Card>
         <Text style={styles.cardTitle}>
-          Lost Items
+          Report an Item
         </Text>
 
         <Text style={styles.cardText}>
-          Report missing belongings and let the
-          community help you find them.
+          Report a lost item or upload a found item to help others.
         </Text>
 
         <Button
-  title="Report Lost Item"
-  onPress={() => router.push("/(main)/report")}
-/>
+          title="Go to Report"
+          onPress={() => router.push("/(main)/report")}
+        />
       </Card>
 
       <View style={styles.spacing} />
 
-      <Card>
-        <Text style={styles.cardTitle}>
-          Found Items
-        </Text>
+      <Text style={styles.sectionTitle}>
+        Recent Reports
+      </Text>
 
-        <Text style={styles.cardText}>
-          Upload items you have found and help
-          return them to their owners.
-        </Text>
+      <View style={styles.spacing} />
 
-        <Button
-  title="Report Found Item"
-  onPress={() => router.push("/(main)/report")}
-/>
-      </Card>
-    </View>
+      {items.length === 0 ? (
+        <Text style={styles.emptyText}>
+          No reports yet.
+        </Text>
+      ) : (
+        items.map((item) => (
+          <View
+            key={item.id}
+            style={styles.itemSpacing}
+          >
+            <ItemCard item={item} />
+          </View>
+        ))
+      )}
+    </ScrollView>
   );
 }
 
@@ -61,7 +73,11 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Theme.colors.background,
+  },
+
+  content: {
     padding: Theme.spacing.xl,
+    paddingBottom: Theme.spacing.xxl,
   },
 
   title: {
@@ -89,7 +105,23 @@ const styles = StyleSheet.create({
     marginBottom: Theme.spacing.md,
   },
 
+  sectionTitle: {
+    ...Theme.typography.heading2,
+    color: Theme.colors.text,
+  },
+
+  emptyText: {
+    ...Theme.typography.body,
+    color: Theme.colors.textSecondary,
+    textAlign: "center",
+    marginTop: Theme.spacing.lg,
+  },
+
   spacing: {
     height: Theme.spacing.md,
+  },
+
+  itemSpacing: {
+    marginBottom: Theme.spacing.md,
   },
 });

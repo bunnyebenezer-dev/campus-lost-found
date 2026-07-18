@@ -1,12 +1,16 @@
 import { Stack } from "expo-router";
 
+import { ItemProvider } from "@/context/ItemContext";
+
 export default function RootLayout() {
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        animation: "fade",
-      }}
-    />
+    <ItemProvider>
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          animation: "fade",
+        }}
+      />
+    </ItemProvider>
   );
 }

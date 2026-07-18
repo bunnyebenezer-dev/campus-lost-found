@@ -1,49 +1,47 @@
-import Card from "@/components/ui/Card";
-import { Theme } from "@/constants/theme";
 import {
-    StyleSheet,
-    Text,
-    View,
+  StyleSheet,
+  Text,
+  View,
 } from "react-native";
 
+import Card from "@/components/ui/Card";
+import { Theme } from "@/constants/theme";
+import { Item } from "@/constants/types";
+
 type ItemCardProps = {
-  name: string;
-  category: string;
-  status: "Lost" | "Found";
-  location: string;
+  item: Item;
 };
 
-export default function ItemCard({
-  name,
-  category,
-  status,
-  location,
-}: ItemCardProps) {
+export default function ItemCard({ item }: ItemCardProps) {
   return (
     <Card>
       <View style={styles.header}>
         <Text style={styles.name}>
-          {name}
+          {item.name}
         </Text>
 
         <Text
           style={[
             styles.status,
-            status === "Lost"
+            item.type === "Lost"
               ? styles.lost
               : styles.found,
           ]}
         >
-          {status}
+          {item.type}
         </Text>
       </View>
 
       <Text style={styles.details}>
-        Category: {category}
+        Category: {item.category}
       </Text>
 
       <Text style={styles.details}>
-        Location: {location}
+        Location: {item.location}
+      </Text>
+
+      <Text style={styles.details}>
+        Description: {item.description}
       </Text>
     </Card>
   );

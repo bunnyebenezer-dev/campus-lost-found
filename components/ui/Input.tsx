@@ -1,7 +1,7 @@
 import { Theme } from "@/constants/theme";
 import {
-    StyleSheet,
-    TextInput,
+  StyleSheet,
+  TextInput,
 } from "react-native";
 
 type InputProps = {
@@ -9,6 +9,7 @@ type InputProps = {
   onChangeText: (text: string) => void;
   placeholder: string;
   secureTextEntry?: boolean;
+  multiline?: boolean;
 };
 
 export default function Input({
@@ -16,15 +17,27 @@ export default function Input({
   onChangeText,
   placeholder,
   secureTextEntry = false,
+  multiline = false,
 }: InputProps) {
   return (
     <TextInput
-      style={styles.input}
+      style={[
+        styles.input,
+        multiline && styles.multiline,
+      ]}
       value={value}
       onChangeText={onChangeText}
       placeholder={placeholder}
       placeholderTextColor={Theme.colors.textSecondary}
       secureTextEntry={secureTextEntry}
+      multiline={multiline}
+      textAlignVertical={
+        multiline ? "top" : "center"
+      }
+      returnKeyType={
+        multiline ? "default" : "next"
+      }
+      blurOnSubmit={!multiline}
     />
   );
 }
@@ -39,5 +52,9 @@ const styles = StyleSheet.create({
     borderRadius: Theme.radius.medium,
     ...Theme.typography.body,
     color: Theme.colors.text,
+  },
+
+  multiline: {
+    minHeight: 100,
   },
 });
