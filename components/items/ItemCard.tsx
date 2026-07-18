@@ -1,4 +1,5 @@
 import {
+  Pressable,
   StyleSheet,
   Text,
   View,
@@ -10,40 +11,46 @@ import { Item } from "@/constants/types";
 
 type ItemCardProps = {
   item: Item;
+  onPress?: () => void;
 };
 
-export default function ItemCard({ item }: ItemCardProps) {
+export default function ItemCard({
+  item,
+  onPress,
+}: ItemCardProps) {
   return (
-    <Card>
-      <View style={styles.header}>
-        <Text style={styles.name}>
-          {item.name}
+    <Pressable onPress={onPress}>
+      <Card>
+        <View style={styles.header}>
+          <Text style={styles.name}>
+            {item.name}
+          </Text>
+
+          <Text
+            style={[
+              styles.status,
+              item.type === "Lost"
+                ? styles.lost
+                : styles.found,
+            ]}
+          >
+            {item.type}
+          </Text>
+        </View>
+
+        <Text style={styles.details}>
+          Category: {item.category}
         </Text>
 
-        <Text
-          style={[
-            styles.status,
-            item.type === "Lost"
-              ? styles.lost
-              : styles.found,
-          ]}
-        >
-          {item.type}
+        <Text style={styles.details}>
+          Location: {item.location}
         </Text>
-      </View>
 
-      <Text style={styles.details}>
-        Category: {item.category}
-      </Text>
-
-      <Text style={styles.details}>
-        Location: {item.location}
-      </Text>
-
-      <Text style={styles.details}>
-        Description: {item.description}
-      </Text>
-    </Card>
+        <Text style={styles.details}>
+          Description: {item.description}
+        </Text>
+      </Card>
+    </Pressable>
   );
 }
 

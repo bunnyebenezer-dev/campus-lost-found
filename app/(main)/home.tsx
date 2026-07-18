@@ -61,7 +61,17 @@ export default function HomeScreen() {
             key={item.id}
             style={styles.itemSpacing}
           >
-            <ItemCard item={item} />
+            <ItemCard
+  item={item}
+  onPress={() =>
+    router.push({
+      pathname: "/(main)/details",
+      params: {
+        id: item.id,
+      },
+    })
+  }
+/>
           </View>
         ))
       )}
