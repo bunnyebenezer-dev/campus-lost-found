@@ -15,4 +15,8 @@ export type Item = {
   category: ItemCategory;
   location: string;
   description: string;
+
+  dateCreated: string;
+  image?: string;
+  contact?: string;
 };

@@ -62,6 +62,14 @@ export default function DetailsScreen() {
         <Text style={styles.details}>
           Description: {item.description}
         </Text>
+
+        <Text style={styles.details}>
+  Reported:
+  {" "}
+  {item.dateCreated
+    ? new Date(item.dateCreated).toLocaleDateString()
+    : "Unknown"}
+</Text>
       </Card>
     </View>
   );

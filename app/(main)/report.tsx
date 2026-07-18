@@ -106,14 +106,15 @@ export default function ReportScreen() {
             return;
           }
 
-          const newItem: Item = {
-            id: Date.now().toString(),
-            name: itemName,
-            type,
-            category,
-            location,
-            description,
-          };
+         const newItem: Item = {
+  id: Date.now().toString(),
+  name: itemName,
+  type,
+  category,
+  location,
+  description,
+  dateCreated: new Date().toISOString(),
+};
 
           addItem(newItem);
 
