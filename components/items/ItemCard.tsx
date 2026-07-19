@@ -1,4 +1,5 @@
 import {
+  Image,
   Pressable,
   StyleSheet,
   Text,
@@ -20,15 +21,7 @@ export default function ItemCard({
   item,
   onPress,
 }: ItemCardProps) {
-  const badgeStyle =
-    item.type === "Lost"
-      ? styles.lostBadge
-      : styles.foundBadge;
-
-  const badgeTextStyle =
-    item.type === "Lost"
-      ? styles.lostText
-      : styles.foundText;
+  const isLost = item.type === "Lost";
 
   return (
     <Pressable
@@ -37,63 +30,84 @@ export default function ItemCard({
         pressed && styles.pressed,
       ]}
     >
-      <Card>
-        <View style={styles.header}>
-          <Text
-            numberOfLines={1}
-            style={styles.title}
-          >
-            {item.name}
-          </Text>
+      <Card style={styles.card}>
+        {item.image ? (
+          <Image
+            source={{ uri: item.image }}
+            style={styles.image}
+          />
+        ) : (
+          <View style={styles.placeholder}>
+            <Ionicons
+              name="image-outline"
+              size={42}
+              color={Theme.colors.textSecondary}
+            />
+          </View>
+        )}
 
-          <View
-            style={[
-              styles.badge,
-              badgeStyle,
-            ]}
-          >
+        <View style={styles.content}>
+          <View style={styles.header}>
             <Text
+              numberOfLines={1}
+              style={styles.title}
+            >
+              {item.name}
+            </Text>
+
+            <View
               style={[
-                styles.badgeText,
-                badgeTextStyle,
+                styles.badge,
+                isLost
+                  ? styles.lostBadge
+                  : styles.foundBadge,
               ]}
             >
-              {item.type}
+              <Text
+                style={[
+                  styles.badgeText,
+                  isLost
+                    ? styles.lostText
+                    : styles.foundText,
+                ]}
+              >
+                {item.type}
+              </Text>
+            </View>
+          </View>
+
+          <Text style={styles.category}>
+            {item.category}
+          </Text>
+
+          <View style={styles.infoRow}>
+            <Ionicons
+              name="location-outline"
+              size={16}
+              color={Theme.colors.textSecondary}
+            />
+
+            <Text
+              numberOfLines={1}
+              style={styles.info}
+            >
+              {item.location}
             </Text>
           </View>
-        </View>
 
-        <Text style={styles.category}>
-          {item.category}
-        </Text>
+          <View style={styles.infoRow}>
+            <Ionicons
+              name="calendar-outline"
+              size={16}
+              color={Theme.colors.textSecondary}
+            />
 
-        <View style={styles.infoRow}>
-          <Ionicons
-            name="location-outline"
-            size={16}
-            color={Theme.colors.textMuted}
-          />
-
-          <Text
-            numberOfLines={1}
-            style={styles.info}
-          >
-            {item.location}
-          </Text>
-        </View>
-
-        <View style={styles.infoRow}>
-          <Ionicons
-            name="calendar-outline"
-            size={16}
-            color={Theme.colors.textMuted}
-          />
-
-          <Text style={styles.info}>
-            {new Date(
-              item.dateCreated
-            ).toLocaleDateString()}
-          </Text>
+            <Text style={styles.info}>
+              {new Date(
+                item.dateCreated
+              ).toLocaleDateString()}
+            </Text>
+          </View>
         </View>
       </Card>
     </Pressable>
@@ -102,34 +116,48 @@ export default function ItemCard({
 
 const styles = StyleSheet.create({
   pressed: {
-    opacity: 0.9,
-    transform: [
-      {
-        scale: 0.98,
-      },
-    ],
+    opacity: 0.95,
+    transform: [{ scale: 0.98 }],
+  },
+
+  card: {
+    padding: 0,
+    overflow: "hidden",
+    marginBottom: Theme.spacing.lg,
+  },
+
+  image: {
+    width: "100%",
+    height: 190,
+  },
+
+  placeholder: {
+    height: 190,
+    backgroundColor: Theme.colors.surface,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  content: {
+    padding: Theme.spacing.lg,
   },
 
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
-    marginBottom: Theme.spacing.md,
   },
 
   title: {
     flex: 1,
     marginRight: Theme.spacing.md,
-
-    ...Theme.typography.heading2,
-
+    ...Theme.typography.heading3,
     color: Theme.colors.text,
   },
 
   badge: {
     paddingHorizontal: 12,
     paddingVertical: 6,
-
     borderRadius: 999,
   },
 
@@ -139,13 +167,11 @@ const styles = StyleSheet.create({
   },
 
   lostBadge: {
-    backgroundColor:
-      Theme.colors.lostBackground,
+    backgroundColor: Theme.colors.lostBackground,
   },
 
   foundBadge: {
-    backgroundColor:
-      Theme.colors.foundBackground,
+    backgroundColor: Theme.colors.foundBackground,
   },
 
   lostText: {
@@ -158,27 +184,21 @@ const styles = StyleSheet.create({
 
   category: {
     ...Theme.typography.bodyMedium,
-
-    color: Theme.colors.text,
-
+    color: Theme.colors.textSecondary,
+    marginTop: Theme.spacing.sm,
     marginBottom: Theme.spacing.lg,
   },
 
   infoRow: {
     flexDirection: "row",
-
     alignItems: "center",
-
     marginTop: Theme.spacing.sm,
   },
 
   info: {
-    marginLeft: Theme.spacing.sm,
-
     flex: 1,
-
-    color: Theme.colors.textSecondary,
-
+    marginLeft: Theme.spacing.sm,
     ...Theme.typography.body,
+    color: Theme.colors.textSecondary,
   },
 });

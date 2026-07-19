@@ -10,7 +10,9 @@ import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view
 
 import Button from "@/components/ui/Button";
 import Dropdown from "@/components/ui/Dropdown";
+import ImagePicker from "@/components/ui/ImagePicker";
 import Input from "@/components/ui/Input";
+import Toast from "@/components/ui/Toast";
 import { Theme } from "@/constants/theme";
 import { Item, ItemCategory } from "@/constants/types";
 import { useItems } from "@/context/ItemContext";
@@ -32,35 +34,51 @@ export default function ReportScreen() {
   const [itemName, setItemName] = useState("");
   const [location, setLocation] = useState("");
   const [description, setDescription] = useState("");
+  const [image, setImage] = useState("");
+  const [toastVisible, setToastVisible] = useState(false);
+const [toastMessage, setToastMessage] = useState("");
   const [type, setType] = useState<"Lost" | "Found">("Lost");
   const [category, setCategory] =
     useState<ItemCategory>("Electronics");
 
   const submit = () => {
     if (!itemName || !location || !description) {
-      alert("Please fill all fields");
-      return;
+      setToastMessage("Please fill in all fields.");
+setToastVisible(true);
+
+setTimeout(() => {
+  setToastVisible(false);
+}, 2500);
+
+return;
     }
 
-    const newItem: Item = {
-      id: Date.now().toString(),
-      name: itemName,
-      type,
-      category,
-      location,
-      description,
-      dateCreated: new Date().toISOString(),
-    };
+   const newItem: Item = {
+  id: Date.now().toString(),
+  name: itemName,
+  type,
+  category,
+  location,
+  description,
+  image,
+  dateCreated: new Date().toISOString(),
+};
 
     addItem(newItem);
 
     setItemName("");
     setLocation("");
     setDescription("");
+    setImage("");
     setType("Lost");
     setCategory("Electronics");
 
-    alert("Report submitted");
+    setToastMessage("Report submitted successfully!");
+setToastVisible(true);
+
+setTimeout(() => {
+  setToastVisible(false);
+}, 2500);
   };
 
   return (
@@ -167,10 +185,27 @@ export default function ReportScreen() {
 
       <View style={{ height: 32 }} />
 
+        <Text style={styles.label}>
+  Photo
+</Text>
+
+<ImagePicker
+  image={image}
+  onChange={setImage}
+/>
+
+<View style={styles.spacing} />
+
       <Button
         title="Submit Report"
         onPress={submit}
       />
+
+        <Toast
+  visible={toastVisible}
+  message={toastMessage}
+/>
+
     </KeyboardAwareScrollView>
   );
 }
@@ -232,4 +267,9 @@ const styles = StyleSheet.create({
   segmentTextActive: {
     color: Theme.colors.white,
   },
+
+  spacing: {
+  height: Theme.spacing.md,
+},
+
 });

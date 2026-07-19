@@ -8,11 +8,39 @@ export default function MainLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
+
+        tabBarShowLabel: true,
+
         tabBarActiveTintColor: Theme.colors.primary,
-        tabBarInactiveTintColor: Theme.colors.textSecondary,
+        tabBarInactiveTintColor:
+          Theme.colors.textSecondary,
+
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: "600",
+          marginBottom: 4,
+        },
+
         tabBarStyle: {
-          backgroundColor: Theme.colors.background,
-          borderTopColor: Theme.colors.border,
+          position: "absolute",
+
+          left: 20,
+          right: 20,
+          bottom: 20,
+
+          height: 72,
+
+          borderRadius: 22,
+
+          backgroundColor: Theme.colors.white,
+
+          borderTopWidth: 0,
+
+          ...Theme.shadow.medium,
+        },
+
+        tabBarItemStyle: {
+          paddingTop: 8,
         },
       }}
     >
@@ -20,11 +48,16 @@ export default function MainLayout() {
         name="home"
         options={{
           title: "Home",
-          tabBarIcon: ({ color, size }) => (
+
+          tabBarIcon: ({ color, focused }) => (
             <Ionicons
-              name="home-outline"
+              name={
+                focused
+                  ? "home"
+                  : "home-outline"
+              }
               color={color}
-              size={size}
+              size={24}
             />
           ),
         }}
@@ -34,11 +67,16 @@ export default function MainLayout() {
         name="search"
         options={{
           title: "Search",
-          tabBarIcon: ({ color, size }) => (
+
+          tabBarIcon: ({ color, focused }) => (
             <Ionicons
-              name="search-outline"
+              name={
+                focused
+                  ? "search"
+                  : "search-outline"
+              }
               color={color}
-              size={size}
+              size={24}
             />
           ),
         }}
@@ -48,11 +86,16 @@ export default function MainLayout() {
         name="report"
         options={{
           title: "Report",
-          tabBarIcon: ({ color, size }) => (
+
+          tabBarIcon: ({ color, focused }) => (
             <Ionicons
-              name="add-circle-outline"
+              name={
+                focused
+                  ? "add-circle"
+                  : "add-circle-outline"
+              }
               color={color}
-              size={size}
+              size={28}
             />
           ),
         }}
@@ -62,13 +105,25 @@ export default function MainLayout() {
         name="profile"
         options={{
           title: "Profile",
-          tabBarIcon: ({ color, size }) => (
+
+          tabBarIcon: ({ color, focused }) => (
             <Ionicons
-              name="person-outline"
+              name={
+                focused
+                  ? "person"
+                  : "person-outline"
+              }
               color={color}
-              size={size}
+              size={24}
             />
           ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="details"
+        options={{
+          href: null,
         }}
       />
     </Tabs>
