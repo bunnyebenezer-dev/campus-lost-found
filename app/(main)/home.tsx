@@ -3,76 +3,102 @@ import {
   ScrollView,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from "react-native";
 
+import { Ionicons } from "@expo/vector-icons";
+
 import ItemCard from "@/components/items/ItemCard";
-import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
 import { Theme } from "@/constants/theme";
 import { useItems } from "@/context/ItemContext";
 
 export default function HomeScreen() {
   const { items } = useItems();
 
+  const hour = new Date().getHours();
+
+  const greeting =
+    hour < 12
+      ? "Good Morning"
+      : hour < 18
+      ? "Good Afternoon"
+      : "Good Evening";
+
   return (
     <ScrollView
       style={styles.container}
       contentContainerStyle={styles.content}
+      showsVerticalScrollIndicator={false}
     >
+      <Text style={styles.greeting}>
+        {greeting}
+      </Text>
+
       <Text style={styles.title}>
-        CampusFind
+        Lost & Found
       </Text>
 
       <Text style={styles.subtitle}>
-        Find lost items around campus.
+        Helping the KNUST community recover belongings.
       </Text>
 
-      <Card>
-        <Text style={styles.cardTitle}>
-          Report an Item
-        </Text>
-
-        <Text style={styles.cardText}>
-          Report a lost item or upload a found item to help others.
-        </Text>
-
-        <Button
-          title="Go to Report"
-          onPress={() => router.push("/(main)/report")}
+      <TouchableOpacity
+        style={styles.searchCard}
+        activeOpacity={0.8}
+        onPress={() => router.push("/(main)/search")}
+      >
+        <Ionicons
+          name="search"
+          size={20}
+          color={Theme.colors.textMuted}
         />
-      </Card>
 
-      <View style={styles.spacing} />
+        <Text style={styles.searchText}>
+          Search lost or found items
+        </Text>
+      </TouchableOpacity>
 
-      <Text style={styles.sectionTitle}>
-        Recent Reports
-      </Text>
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionTitle}>
+          Recent Reports
+        </Text>
 
-      <View style={styles.spacing} />
+        <Text style={styles.count}>
+          {items.length}
+        </Text>
+      </View>
 
       {items.length === 0 ? (
-        <Text style={styles.emptyText}>
-          No reports yet.
-        </Text>
+        <View style={styles.emptyContainer}>
+          <Ionicons
+            name="file-tray-outline"
+            size={48}
+            color={Theme.colors.textMuted}
+          />
+
+          <Text style={styles.emptyTitle}>
+            Nothing here yet
+          </Text>
+
+          <Text style={styles.emptyText}>
+            Report a lost or found item to help someone on campus.
+          </Text>
+        </View>
       ) : (
         items.map((item) => (
-          <View
+          <ItemCard
             key={item.id}
-            style={styles.itemSpacing}
-          >
-            <ItemCard
-  item={item}
-  onPress={() =>
-    router.push({
-      pathname: "/(main)/details",
-      params: {
-        id: item.id,
-      },
-    })
-  }
-/>
-          </View>
+            item={item}
+            onPress={() =>
+              router.push({
+                pathname: "/(main)/details",
+                params: {
+                  id: item.id,
+                },
+              })
+            }
+          />
         ))
       )}
     </ScrollView>
@@ -87,32 +113,60 @@ const styles = StyleSheet.create({
 
   content: {
     padding: Theme.spacing.xl,
-    paddingBottom: Theme.spacing.xxl,
+    paddingTop: 72,
+    paddingBottom: 120,
+  },
+
+  greeting: {
+    ...Theme.typography.caption,
+    color: Theme.colors.primary,
+    marginBottom: 6,
   },
 
   title: {
-    ...Theme.typography.heading1,
+    ...Theme.typography.hero,
     color: Theme.colors.text,
-    marginTop: Theme.spacing.xl,
   },
 
   subtitle: {
     ...Theme.typography.body,
     color: Theme.colors.textSecondary,
     marginTop: Theme.spacing.sm,
-    marginBottom: Theme.spacing.xl,
+    marginBottom: Theme.spacing.xxl,
+    maxWidth: "90%",
   },
 
-  cardTitle: {
-    ...Theme.typography.heading3,
-    color: Theme.colors.text,
-    marginBottom: Theme.spacing.sm,
+  searchCard: {
+    flexDirection: "row",
+    alignItems: "center",
+
+    backgroundColor: Theme.colors.surface,
+
+    borderRadius: 18,
+
+    paddingVertical: 18,
+    paddingHorizontal: 18,
+
+    borderWidth: 1,
+    borderColor: Theme.colors.border,
+
+    marginBottom: Theme.spacing.xxxl,
   },
 
-  cardText: {
+  searchText: {
+    marginLeft: 12,
+
     ...Theme.typography.body,
-    color: Theme.colors.textSecondary,
-    marginBottom: Theme.spacing.md,
+
+    color: Theme.colors.textMuted,
+  },
+
+  sectionHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+
+    marginBottom: Theme.spacing.lg,
   },
 
   sectionTitle: {
@@ -120,18 +174,42 @@ const styles = StyleSheet.create({
     color: Theme.colors.text,
   },
 
+  count: {
+    backgroundColor: Theme.colors.surfaceSecondary,
+
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+
+    borderRadius: 999,
+
+    color: Theme.colors.textSecondary,
+
+    fontWeight: "700",
+  },
+
+  emptyContainer: {
+    alignItems: "center",
+
+    marginTop: 80,
+
+    paddingHorizontal: 24,
+  },
+
+  emptyTitle: {
+    ...Theme.typography.heading3,
+
+    color: Theme.colors.text,
+
+    marginTop: 18,
+  },
+
   emptyText: {
     ...Theme.typography.body,
+
     color: Theme.colors.textSecondary,
+
     textAlign: "center",
-    marginTop: Theme.spacing.lg,
-  },
 
-  spacing: {
-    height: Theme.spacing.md,
-  },
-
-  itemSpacing: {
-    marginBottom: Theme.spacing.md,
+    marginTop: 10,
   },
 });

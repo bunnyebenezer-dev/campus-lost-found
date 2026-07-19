@@ -1,5 +1,9 @@
 import { Theme } from "@/constants/theme";
-import { Pressable, StyleSheet, Text } from "react-native";
+import {
+  Pressable,
+  StyleSheet,
+  Text,
+} from "react-native";
 
 type ButtonProps = {
   title: string;
@@ -14,12 +18,13 @@ export default function Button({
 }: ButtonProps) {
   return (
     <Pressable
-      style={[
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
         styles.button,
+        pressed && styles.pressed,
         disabled && styles.disabled,
       ]}
-      onPress={onPress}
-      disabled={disabled}
     >
       <Text style={styles.text}>
         {title}
@@ -31,15 +36,36 @@ export default function Button({
 const styles = StyleSheet.create({
   button: {
     backgroundColor: Theme.colors.primary,
-    paddingVertical: Theme.spacing.md,
-    paddingHorizontal: Theme.spacing.lg,
-    borderRadius: Theme.radius.medium,
+
+    height: 54,
+
+    borderRadius: 16,
+
     alignItems: "center",
     justifyContent: "center",
+
+    shadowColor: "#2563EB",
+    shadowOffset: {
+      width: 0,
+      height: 8,
+    },
+    shadowOpacity: 0.15,
+    shadowRadius: 16,
+
+    elevation: 4,
+  },
+
+  pressed: {
+    opacity: 0.9,
+    transform: [
+      {
+        scale: 0.98,
+      },
+    ],
   },
 
   disabled: {
-    opacity: 0.5,
+    opacity: 0.45,
   },
 
   text: {

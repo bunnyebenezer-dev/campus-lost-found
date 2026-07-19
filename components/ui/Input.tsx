@@ -2,6 +2,7 @@ import { Theme } from "@/constants/theme";
 import {
   StyleSheet,
   TextInput,
+  View,
 } from "react-native";
 
 type InputProps = {
@@ -20,41 +21,48 @@ export default function Input({
   multiline = false,
 }: InputProps) {
   return (
-    <TextInput
-      style={[
-        styles.input,
-        multiline && styles.multiline,
-      ]}
-      value={value}
-      onChangeText={onChangeText}
-      placeholder={placeholder}
-      placeholderTextColor={Theme.colors.textSecondary}
-      secureTextEntry={secureTextEntry}
-      multiline={multiline}
-      textAlignVertical={
-        multiline ? "top" : "center"
-      }
-      returnKeyType={
-        multiline ? "default" : "next"
-      }
-      blurOnSubmit={!multiline}
-    />
+    <View style={styles.container}>
+      <TextInput
+        style={[
+          styles.input,
+          multiline && styles.multiline,
+        ]}
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        placeholderTextColor={Theme.colors.textMuted}
+        secureTextEntry={secureTextEntry}
+        multiline={multiline}
+        textAlignVertical={
+          multiline ? "top" : "center"
+        }
+      />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  input: {
+  container: {
     backgroundColor: Theme.colors.surface,
     borderWidth: 1,
     borderColor: Theme.colors.border,
-    paddingHorizontal: Theme.spacing.md,
-    paddingVertical: Theme.spacing.sm,
-    borderRadius: Theme.radius.medium,
-    ...Theme.typography.body,
+    borderRadius: 16,
+    paddingHorizontal: Theme.spacing.lg,
+
+    ...Theme.shadow.small,
+  },
+
+  input: {
+    height: 56,
+
     color: Theme.colors.text,
+
+    ...Theme.typography.body,
   },
 
   multiline: {
-    minHeight: 100,
+    minHeight: 120,
+    paddingTop: Theme.spacing.lg,
+    paddingBottom: Theme.spacing.lg,
   },
 });

@@ -5,6 +5,8 @@ import {
   View,
 } from "react-native";
 
+import { Ionicons } from "@expo/vector-icons";
+
 import Card from "@/components/ui/Card";
 import { Theme } from "@/constants/theme";
 import { Item } from "@/constants/types";
@@ -18,73 +20,165 @@ export default function ItemCard({
   item,
   onPress,
 }: ItemCardProps) {
+  const badgeStyle =
+    item.type === "Lost"
+      ? styles.lostBadge
+      : styles.foundBadge;
+
+  const badgeTextStyle =
+    item.type === "Lost"
+      ? styles.lostText
+      : styles.foundText;
+
   return (
-    <Pressable onPress={onPress}>
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [
+        pressed && styles.pressed,
+      ]}
+    >
       <Card>
         <View style={styles.header}>
-          <Text style={styles.name}>
+          <Text
+            numberOfLines={1}
+            style={styles.title}
+          >
             {item.name}
           </Text>
 
-          <Text
+          <View
             style={[
-              styles.status,
-              item.type === "Lost"
-                ? styles.lost
-                : styles.found,
+              styles.badge,
+              badgeStyle,
             ]}
           >
-            {item.type}
+            <Text
+              style={[
+                styles.badgeText,
+                badgeTextStyle,
+              ]}
+            >
+              {item.type}
+            </Text>
+          </View>
+        </View>
+
+        <Text style={styles.category}>
+          {item.category}
+        </Text>
+
+        <View style={styles.infoRow}>
+          <Ionicons
+            name="location-outline"
+            size={16}
+            color={Theme.colors.textMuted}
+          />
+
+          <Text
+            numberOfLines={1}
+            style={styles.info}
+          >
+            {item.location}
           </Text>
         </View>
 
-        <Text style={styles.details}>
-          Category: {item.category}
-        </Text>
+        <View style={styles.infoRow}>
+          <Ionicons
+            name="calendar-outline"
+            size={16}
+            color={Theme.colors.textMuted}
+          />
 
-        <Text style={styles.details}>
-          Location: {item.location}
-        </Text>
-
-        <Text style={styles.details}>
-          Description: {item.description}
-        </Text>
+          <Text style={styles.info}>
+            {new Date(
+              item.dateCreated
+            ).toLocaleDateString()}
+          </Text>
+        </View>
       </Card>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
+  pressed: {
+    opacity: 0.9,
+    transform: [
+      {
+        scale: 0.98,
+      },
+    ],
+  },
+
   header: {
     flexDirection: "row",
     justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: Theme.spacing.sm,
+    alignItems: "flex-start",
+    marginBottom: Theme.spacing.md,
   },
 
-  name: {
-    ...Theme.typography.heading3,
+  title: {
+    flex: 1,
+    marginRight: Theme.spacing.md,
+
+    ...Theme.typography.heading2,
+
     color: Theme.colors.text,
   },
 
-  status: {
+  badge: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+
+    borderRadius: 999,
+  },
+
+  badgeText: {
     ...Theme.typography.caption,
-    paddingHorizontal: Theme.spacing.sm,
-    paddingVertical: 4,
-    borderRadius: Theme.radius.small,
+    fontWeight: "700",
   },
 
-  lost: {
-    color: Theme.colors.error,
+  lostBadge: {
+    backgroundColor:
+      Theme.colors.lostBackground,
   },
 
-  found: {
+  foundBadge: {
+    backgroundColor:
+      Theme.colors.foundBackground,
+  },
+
+  lostText: {
+    color: Theme.colors.lost,
+  },
+
+  foundText: {
     color: Theme.colors.found,
   },
 
-  details: {
-    ...Theme.typography.body,
+  category: {
+    ...Theme.typography.bodyMedium,
+
+    color: Theme.colors.text,
+
+    marginBottom: Theme.spacing.lg,
+  },
+
+  infoRow: {
+    flexDirection: "row",
+
+    alignItems: "center",
+
+    marginTop: Theme.spacing.sm,
+  },
+
+  info: {
+    marginLeft: Theme.spacing.sm,
+
+    flex: 1,
+
     color: Theme.colors.textSecondary,
-    marginTop: 4,
+
+    ...Theme.typography.body,
   },
 });

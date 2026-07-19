@@ -1,5 +1,6 @@
 import { useState } from "react";
 import {
+  Pressable,
   StyleSheet,
   Text,
   View,
@@ -31,10 +32,36 @@ export default function ReportScreen() {
   const [itemName, setItemName] = useState("");
   const [location, setLocation] = useState("");
   const [description, setDescription] = useState("");
-  const [type, setType] =
-    useState<"Lost" | "Found">("Lost");
+  const [type, setType] = useState<"Lost" | "Found">("Lost");
   const [category, setCategory] =
     useState<ItemCategory>("Electronics");
+
+  const submit = () => {
+    if (!itemName || !location || !description) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    const newItem: Item = {
+      id: Date.now().toString(),
+      name: itemName,
+      type,
+      category,
+      location,
+      description,
+      dateCreated: new Date().toISOString(),
+    };
+
+    addItem(newItem);
+
+    setItemName("");
+    setLocation("");
+    setDescription("");
+    setType("Lost");
+    setCategory("Electronics");
+
+    alert("Report submitted");
+  };
 
   return (
     <KeyboardAwareScrollView
@@ -43,25 +70,61 @@ export default function ReportScreen() {
       enableOnAndroid
       extraScrollHeight={120}
       keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
     >
       <Text style={styles.title}>
-        Report an Item
+        Report Item
       </Text>
 
-      <Text style={styles.description}>
-        Fill in the details below to report a lost or found item.
+      <Text style={styles.subtitle}>
+        Help reunite belongings with their owner.
       </Text>
 
-      <View style={styles.spacing} />
+      <Text style={styles.label}>
+        What happened?
+      </Text>
 
-      <Button
-        title={type}
-        onPress={() =>
-          setType(type === "Lost" ? "Found" : "Lost")
-        }
-      />
+      <View style={styles.segment}>
+        <Pressable
+          onPress={() => setType("Lost")}
+          style={[
+            styles.segmentButton,
+            type === "Lost" && styles.segmentActive,
+          ]}
+        >
+          <Text
+            style={[
+              styles.segmentText,
+              type === "Lost" &&
+                styles.segmentTextActive,
+            ]}
+          >
+            Lost
+          </Text>
+        </Pressable>
 
-      <View style={styles.spacing} />
+        <Pressable
+          onPress={() => setType("Found")}
+          style={[
+            styles.segmentButton,
+            type === "Found" && styles.segmentActive,
+          ]}
+        >
+          <Text
+            style={[
+              styles.segmentText,
+              type === "Found" &&
+                styles.segmentTextActive,
+            ]}
+          >
+            Found
+          </Text>
+        </Pressable>
+      </View>
+
+      <Text style={styles.label}>
+        Category
+      </Text>
 
       <Dropdown
         value={category}
@@ -71,61 +134,42 @@ export default function ReportScreen() {
         }
       />
 
-      <View style={styles.spacing} />
+      <Text style={styles.label}>
+        Item Name
+      </Text>
 
       <Input
         value={itemName}
         onChangeText={setItemName}
-        placeholder="Item name"
+        placeholder="e.g. HP EliteBook"
       />
 
-      <View style={styles.spacing} />
+      <Text style={styles.label}>
+        Location
+      </Text>
 
       <Input
         value={location}
         onChangeText={setLocation}
-        placeholder="Location where item was lost/found"
+        placeholder="Where was it lost or found?"
       />
 
-      <View style={styles.spacing} />
+      <Text style={styles.label}>
+        Description
+      </Text>
 
       <Input
         value={description}
         onChangeText={setDescription}
-        placeholder="Brief description"
+        placeholder="Describe the item..."
         multiline
       />
 
-      <View style={styles.spacing} />
+      <View style={{ height: 32 }} />
 
       <Button
         title="Submit Report"
-        onPress={() => {
-          if (!itemName || !location || !description) {
-            alert("Please fill all fields");
-            return;
-          }
-
-         const newItem: Item = {
-  id: Date.now().toString(),
-  name: itemName,
-  type,
-  category,
-  location,
-  description,
-  dateCreated: new Date().toISOString(),
-};
-
-          addItem(newItem);
-
-          setItemName("");
-          setLocation("");
-          setDescription("");
-          setType("Lost");
-          setCategory("Electronics");
-
-          alert("Report submitted");
-        }}
+        onPress={submit}
       />
     </KeyboardAwareScrollView>
   );
@@ -139,23 +183,53 @@ const styles = StyleSheet.create({
 
   content: {
     padding: Theme.spacing.xl,
-    paddingBottom: Theme.spacing.xxl,
-    flexGrow: 1,
-    justifyContent: "center",
+    paddingTop: 72,
+    paddingBottom: 120,
   },
 
   title: {
-    ...Theme.typography.heading1,
+    ...Theme.typography.hero,
     color: Theme.colors.text,
-    marginBottom: Theme.spacing.sm,
   },
 
-  description: {
+  subtitle: {
     ...Theme.typography.body,
+    color: Theme.colors.textSecondary,
+    marginTop: 8,
+    marginBottom: 32,
+  },
+
+  label: {
+    ...Theme.typography.caption,
+    color: Theme.colors.textSecondary,
+    marginBottom: 10,
+    marginTop: 22,
+  },
+
+  segment: {
+    flexDirection: "row",
+    backgroundColor: Theme.colors.surfaceSecondary,
+    borderRadius: 16,
+    padding: 4,
+  },
+
+  segmentButton: {
+    flex: 1,
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: "center",
+  },
+
+  segmentActive: {
+    backgroundColor: Theme.colors.primary,
+  },
+
+  segmentText: {
+    ...Theme.typography.bodyMedium,
     color: Theme.colors.textSecondary,
   },
 
-  spacing: {
-    height: Theme.spacing.md,
+  segmentTextActive: {
+    color: Theme.colors.white,
   },
 });

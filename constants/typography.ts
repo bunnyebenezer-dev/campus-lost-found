@@ -1,45 +1,68 @@
 import { TextStyle } from "react-native";
 
 export const Typography: Record<string, TextStyle> = {
-  heading1: {
-    fontSize: 32,
+  hero: {
+    fontSize: 34,
     fontWeight: "700",
-    lineHeight: 40,
+    lineHeight: 42,
+    letterSpacing: -0.8,
+  },
+
+  heading1: {
+    fontSize: 28,
+    fontWeight: "700",
+    lineHeight: 36,
+    letterSpacing: -0.5,
   },
 
   heading2: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: "700",
-    lineHeight: 32,
+    lineHeight: 30,
+    letterSpacing: -0.3,
   },
 
   heading3: {
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: "600",
-    lineHeight: 28,
+    lineHeight: 26,
+  },
+
+  bodyLarge: {
+    fontSize: 17,
+    fontWeight: "400",
+    lineHeight: 26,
   },
 
   body: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "400",
     lineHeight: 24,
   },
 
   bodyMedium: {
-    fontSize: 16,
+    fontSize: 15,
     fontWeight: "500",
     lineHeight: 24,
   },
 
   caption: {
     fontSize: 13,
-    fontWeight: "400",
+    fontWeight: "500",
     lineHeight: 18,
+  },
+
+  overline: {
+    fontSize: 11,
+    fontWeight: "700",
+    lineHeight: 16,
+    letterSpacing: 1,
+    textTransform: "uppercase",
   },
 
   button: {
     fontSize: 16,
     fontWeight: "600",
-    lineHeight: 24,
+    lineHeight: 22,
   },
 };

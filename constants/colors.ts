@@ -1,20 +1,40 @@
 export const Colors = {
-  primary: "#123B5D",
-  secondary: "#2E7D5B",
+  // Brand
+  primary: "#2563EB",
+  primaryDark: "#1D4ED8",
+  primaryLight: "#DBEAFE",
 
-  background: "#FFFFFF",
-  surface: "#F7F9FB",
+  // Backgrounds
+  background: "#F8FAFC",
+  surface: "#FFFFFF",
+  surfaceSecondary: "#F1F5F9",
 
-  text: "#17202A",
-  textSecondary: "#5F6B76",
+  // Typography
+  text: "#0F172A",
+  textSecondary: "#64748B",
+  textMuted: "#94A3B8",
 
-  border: "#D9E1E8",
+  // Borders
+  border: "#E2E8F0",
+  divider: "#CBD5E1",
 
-  lost: "#D97706",
-  found: "#2E7D32",
-  verification: "#1565C0",
-  error: "#C62828",
+  // Status
+  lost: "#DC2626",
+  lostBackground: "#FEE2E2",
 
+  found: "#15803D",
+  foundBackground: "#DCFCE7",
+
+  verification: "#2563EB",
+  verificationBackground: "#DBEAFE",
+
+  warning: "#D97706",
+  warningBackground: "#FEF3C7",
+
+  success: "#16A34A",
+  error: "#DC2626",
+
+  // Base
   white: "#FFFFFF",
   black: "#000000",
 };
